@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-warm-orange: #f58220;
+  --color-optimistic-yellow: #ffb81c;
+  --color-charity-red: #e31e24;
+  --color-dark-charcoal: #333333;
+  --color-pure-white: #ffffff;
+  --radius-global: 12px;
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+}
+
+.font-poppins {
+  font-family: var(--font-poppins);
+  font-weight: 400;
+}
+
