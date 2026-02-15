@@ -17,13 +17,13 @@ async function showPage(pageName) {
             menu.classList.remove(
                 'bg-charity-red',
                 'text-white',
-                'rounded-r-full',
-                'opacity-70'
+                'rounded-md',
+                'opacity-80'
             );
 
             menu.classList.add('text-dark-charcoal');
             menu.style.backgroundColor = 'rgba(255, 255, 255, 0.5)'; // Background putih dengan opacity 50%
-            menu.style.opacity = '1'; // Pastikan opacity elemen 100%
+            menu.style.opacity = '4'; // Pastikan opacity elemen 100%
         });
 
         const activeMenu = document.getElementById('menu-' + pageName);
@@ -32,11 +32,11 @@ async function showPage(pageName) {
             activeMenu.classList.remove('opacity-70');
             activeMenu.classList.add(
                 'text-white',
-                'rounded-r-full'
+                'rounded-md'
             );
 
             // Gunakan warna red dengan opacity
-            activeMenu.style.backgroundColor = 'rgba(220, 38, 38, 0.7)'; // Red dengan opacity 70%
+            activeMenu.style.backgroundColor = 'rgba(220, 38, 38, 0.4)'; // Red dengan opacity 70%
             activeMenu.style.opacity = '1'; // Font tetap 100%
         }
 
@@ -57,7 +57,9 @@ window.onload = () => showPage('dashboard');
 // kode untuk membuka modal campaign (*masih salah)
 const dialog = document.getElementById("dialog");
 const btn = document.getElementById("btnModal");
+const btnClose = document.getElementById("closeModal");
 
 btn.addEventListener("click", () => {
     dialog.showModal();
 });
+

@@ -1,46 +1,141 @@
-<!-- konten donasi -->
-<main id="donasi" class="p-10 content-section ">
-    <div class="flex justify-between py-2">
-        <h1 class="text-3xl font-bold text-dark-charcoal mb-4">Donasi</h1>
-        <div class="button flex gap-2 ">
-            <button
-                class=" bg-green-600 px-2 text-white rounded-md text-sm  transition-colors text-end md:p-2 cursor-pointer">Campaign</button>
-            <button
-                class="bg-optimistic-yellow px-2 text-white rounded-md text-sm  transition-colors text-end cursor-pointer">Tanggal</button>
-            <button
-                class="bg-charity-red px-2 text-white rounded-md text-sm  transition-colors text-end cursor-pointer">Status</button>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- konten donasi -->
+    <main id="donasi" class="p-10 content-section ">
+        <div class="flex justify-between py-2">
+            <h1 class="text-3xl font-bold text-dark-charcoal mb-4">Donasi</h1>
+            <div class="button flex gap-2 ">
+                <button
+                    class=" bg-green-600 px-2 text-white rounded-md text-sm  transition-colors text-end md:p-2 cursor-pointer">Campaign</button>
+                <button
+                    class="bg-optimistic-yellow px-2 text-white rounded-md text-sm  transition-colors text-end cursor-pointer">Tanggal</button>
+                <button command="show-modal" commandfor="status-modal"
+                    class="bg-charity-red px-2 text-white rounded-md text-sm  transition-colors text-end cursor-pointer">Status</button>
+            </div>
         </div>
-    </div>
-    <div class="overflow-x-auto bg-white rounded-2xl shadow-sm border border-gray-100">
-        <table class="w-full text-left border-collapse">
-            <thead>
-                <tr class="border-b border-gray-100 bg-charity-red">
-                    <th class="px-6 py-4 text-sm font-semibold text-white">Order ID </th>
-                    <th class="px-6 py-4 text-sm font-semibold text-white">Nama donatur</th>
-                    <th class="px-6 py-4 text-sm font-semibold text-white">Campaign</th>
-                    <th class="px-6 py-4 text-sm font-semibold text-white">Nominal</th>
-                    <th class="px-6 py-4 text-sm font-semibold text-white">Metode pembayaran</th>
-                    <th class="px-6 py-4 text-sm font-semibold text-white">Status P</th>
-                </tr>
-            </thead>
+        <div class="overflow-x-auto bg-white rounded-2xl shadow-sm border border-gray-100">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="border-b border-gray-100 bg-charity-red">
+                        <th class="px-6 py-4 text-sm font-semibold text-white">Order ID </th>
+                        <th class="px-6 py-4 text-sm font-semibold text-white">Nama donatur</th>
+                        <th class="px-6 py-4 text-sm font-semibold text-white">Campaign</th>
+                        <th class="px-6 py-4 text-sm font-semibold text-white">Nominal</th>
+                        <th class="px-6 py-4 text-sm font-semibold text-white">Metode pembayaran</th>
+                        <th class="px-6 py-4 text-sm font-semibold text-white">Status Pending</th>
+                    </tr>
+                </thead>
 
-            <tbody class="divide-y divide-gray-50">
-                <tr class=" transition-colors">
-                    <td class="px-6 py-4 text-sm text-dark-charcoal ">
-                        123
-                    </td>
-                    <td class="px-6 py-4 text-sm font-medium text-dark-charcoal">anonim</td>
-                    <td class="px-6 py-4 text-sm  text-dark-charcoal">Donasi</td>
-                    <td class="px-6 py-4 text-sm  text-dark-charcoal">
-                        Rp10.000
-                    </td>
-                    <td class="px-6 py-4 text-sm  text-dark-charcoal">Bank BCA</td>
-                    <td class="px-6 py-4 text-sm  text-dark-charcoal">Pending</td>
+                <tbody class="divide-y divide-gray-50">
+                    <tr class=" transition-colors">
+                        <td class="px-6 py-4 text-sm text-dark-charcoal ">
+                            123
+                        </td>
+                        <td class="px-6 py-4 text-sm font-medium text-dark-charcoal">anonim</td>
+                        <td class="px-6 py-4 text-sm  text-dark-charcoal">Donasi</td>
+                        <td class="px-6 py-4 text-sm  text-dark-charcoal">
+                            Rp10.000
+                        </td>
+                        <td class="px-6 py-4 text-sm  text-dark-charcoal">Bank BCA</td>
+                        <td class="px-6 py-4 text-sm  text-dark-charcoal">Pending</td>
 
-                </tr>
+                    </tr>
 
 
-            </tbody>
-        </table>
-    </div>
-</main>
+                </tbody>
+            </table>
+        </div>
+    </main>
+    <!-- modal status -->
+    <dialog id="status-modal" class="p-4 border-0 w-6xl shadow-xl rounded-2xl bg-white backdrop:bg-black/50">
+        <!-- Modal Box -->
+        <div class="w-full max-w-4xl">
+            <div class="flex items-center mb-4">
+                <div class="w-8"></div>
+                <h3 class="flex-1 text-center text-2xl font-montserrat font-semibold">Kategori & Status</h3>
+                <button id="closeModal" command="close" commandfor="status-modal"
+                    class="w-8 text-2xl text-gray-400 hover:text-gray-600">
+                    &times;
+                </button>
+            </div>
+            <form class="space-y-4 ">
+                <div class="kategori w-full overflow-x-auto">
+                    <h1 class="text-sm  font-montserrat text-gray-700 mb-2 font-semibold">Kategori</h1>
+                    <div class="flex flex-row gap-4 whitespace-nowrap">
+                        <div class="flex items-center gap-1">
+                            <input type="checkbox" id="bencana" class="ceklis" name="bencana">
+                            <label for="bencana " class="font-montserrat text-sm">Bencana</label>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <input type="checkbox" id="Palestina" class="ceklis" name="Palestina">
+                            <label for="Palestina" class="font-montserrat text-sm">Palestina</label>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <input type="checkbox" id="Kemanusiaan" class="ceklis" name="Kemanusiaan">
+                            <label for="Kemanusiaan" class="font-montserrat text-sm">Kemanusiaan</label>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <input type="checkbox" id="Donasi-rutin" class="ceklis" name="Donasi rutin">
+                            <label for="Donasi rutin" class="font-montserrat text-sm">Donasi rutin</label>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <input type="checkbox" id="Ekonomi" class="ceklis" name="Ekonomi">
+                            <label for="Ekonomi" class="font-montserrat text-sm">Ekonomi</label>
+                        </div>
+                    </div>
+                    <div class="flex flex-row gap-4 whitespace-nowrap mb-4 mt-2">
+                        <div class="flex items-center gap-1">
+                            <input type="checkbox" id="Sosial" class="ceklis" name="Sosial">
+                            <label for="Sosial" class="font-montserrat text-sm">Sosial</label>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <input type="checkbox" id="Rumah-ibadah" class="ceklis" name="Rumah ibadah">
+                            <label for="Rumah ibadah" class="font-montserrat text-sm">Rumah ibadah</label>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <input type="checkbox" id="Infrastruktur" class="ceklis" name="Infrastruktur">
+                            <label for="Infrastruktur" class="font-montserrat text-sm">Infrastruktur</label>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <input type="checkbox" id="Lingkungan" class="ceklis" name="Lingkungan">
+                            <label for="Lingkungan" class="font-montserrat text-sm">Lingkungan</label>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <input type="checkbox" id="Kesehatan" class="ceklis" name="Kesehatan">
+                            <label for="Kesehatan" class="font-montserrat text-sm">Kesehatan</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="status w-full overflow-x-auto py-2">
+                    <h1 class="text-sm  font-montserrat text-gray-700 mb-2 font-semibold">Status</h1>
+                    <div class="flex flex-row gap-4 whitespace-nowrap">
+                        <div class="flex items-center gap-1">
+                            <input type="checkbox" id="berlangsung" class="ceklis" name="berlangsung">
+                            <label for="berlangsung " class="font-montserrat text-sm">Berlangsung</label>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <input type="checkbox" id="selesai" class="ceklis" name="selesai">
+                            <label for="selesai" class="font-montserrat text-sm">Selesai</label>
+                        </div>
+
+                    </div>
+                </div>
+                <button type="submit" class=" bg-charity-red text-white px-3 w-full py-2 rounded-md">Simpan
+                </button>
+            </form>
+        </div>
+
+        </div>
+
+    </dialog>
+</body>
+
+</html>

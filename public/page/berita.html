@@ -1,49 +1,286 @@
-<!-- konten donatur -->
-<main id="berita" class="p-10 content-section ">
-    <div class="flex justify-between py-3">
-        <h1 class="text-3xl font-bold text-dark-charcoal mb-4">Daftar Berita</h1>
-        <button class="bg-charity-red p-2 text-white rounded-lg text-sm  transition-colors text-end">Tambah
-            Berita</button>
-    </div>
-    <div class="overflow-x-auto bg-white rounded-2xl shadow-sm border border-gray-100">
-        <table class="w-full text-left border-collapse">
-            <thead>
-                <tr class="border-b border-gray-100 bg-charity-red">
-                    <th class="px-6 py-4 text-sm font-semibold text-white">Judul berita </th>
-                    <th class="px-6 py-4 text-sm font-semibold text-white">Campaign</th>
-                    <th class="px-6 py-4 text-sm font-semibold text-white">Tanggal</th>
-                    <th class="px-6 py-4 text-sm font-semibold text-white">Status</th>
-                    <th class="px-6 py-4 text-sm font-semibold text-white">Aksi</th>
-                </tr>
-            </thead>
+<!DOCTYPE html>
+<html lang="en">
 
-            <tbody class="divide-y divide-gray-50">
-                <tr class=" transition-colors">
-                    <td class="px-6 py-4 text-sm text-dark-charcoal flex items-center gap-3">
-                        <div class="p-5 rounded-full bg-gray-200 w-4"></div>
-                        Lorem lpsuim
-                    </td>
-                    <td class="px-6 py-4 text-sm font-medium text-dark-charcoal">Donasi Ramadhan</td>
-                    <td class="px-6 py-4 text-sm  text-dark-charcoal">01/01/2026</td>
-                    <td class="px-6 py-4 text-sm  text-dark-charcoal flex gap-3 items-center">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
 
-                        <button class="p-2 rounded-md  text-white bg-charity-red">Draft</button>
-                        <button
-                            class="p-2 rounded-md  bg-white text-dark-charcoal border border-dark-charcoal">Publish</button>
-                    </td>
-                    <td>
-                        <button class="p-2 rounded-md bg-green-600 text-white flex gap-2 items-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                                class="w-5 h-5">
-                                <path
-                                    d="M21.731 2.269a2.625 2.625 0 0 0-3.712 0l-1.157 1.157 3.712 3.712 1.157-1.157a2.625 2.625 0 0 0 0-3.712ZM19.513 8.199l-3.712-3.712-12.15 12.15a5.25 5.25 0 0 0-1.32 2.214l-.8 2.685a.75.75 0 0 0 .933.933l2.685-.8a5.25 5.25 0 0 0 2.214-1.32L19.513 8.199Z" />
-                            </svg> Edit berita
-                        </button>
-                    </td>
-                </tr>
+<body>
+    <!-- konten donatur -->
+    <main id="page-berita" class="p-10 content-section ">
+        <div class="flex justify-between py-3">
+            <h1 class="text-3xl font-bold text-dark-charcoal mb-4">Daftar Berita</h1>
+            <button command="show-modal" commandfor="berita"
+                class="bg-charity-red p-2 text-white rounded-lg text-sm  transition-colors cursor-pointer text-end"
+                type="button">Tambah
+                Berita</button>
+        </div>
+        <div class="overflow-x-auto bg-white rounded-2xl shadow-sm border border-gray-100">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="border-b border-gray-100 bg-charity-red">
+                        <th class="px-6 py-4 text-sm font-semibold text-white">Judul berita </th>
+                        <th class="px-6 py-4 text-sm font-semibold text-white">Campaign</th>
+                        <th class="px-6 py-4 text-sm font-semibold text-white">Tanggal</th>
+                        <th class="px-6 py-4 text-sm font-semibold text-white">Status</th>
+                        <th class="px-6 py-4 text-sm font-semibold text-white">Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y divide-gray-50">
+                    <tr class=" transition-colors">
+                        <td class="px-6 py-4 text-sm text-dark-charcoal flex items-center gap-3">
+                            <div class="p-5 rounded-full bg-gray-200 w-4"></div>
+                            Lorem lpsuim
+                        </td>
+                        <td class="px-6 py-4 text-sm font-medium text-dark-charcoal">Donasi Ramadhan</td>
+                        <td class="px-6 py-4 text-sm  text-dark-charcoal">01/01/2026</td>
+                        <td class="px-6 py-4 text-sm  text-dark-charcoal flex gap-3 items-center">
+
+                            <span
+                                class="inline-flex items-center justify-center rounded-md cursor-pointer px-2 py-1 bg-white border text-xs font-medium text-dark-charcoal inset-ring inset-ring-gray-500/10 w-16">
+                                Publish
+                            </span>
+                            <span
+                                class="inline-flex items-center text-center justify-center rounded-md cursor-pointer bg-charity-red px-2 py-1 text-xs font-medium text-white inset-ring inset-ring-red-600/10 w-16">
+                                Draf
+                            </span>
+                        </td>
+                        <td>
+                            <button command="show-modal" commandfor="edit-berita"
+                                class="p-2 rounded-md bg-green-600 text-white flex gap-2 items-center cursor-pointer">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                    class="w-5 h-5">
+                                    <path
+                                        d="M21.731 2.269a2.625 2.625 0 0 0-3.712 0l-1.157 1.157 3.712 3.712 1.157-1.157a2.625 2.625 0 0 0 0-3.712ZM19.513 8.199l-3.712-3.712-12.15 12.15a5.25 5.25 0 0 0-1.32 2.214l-.8 2.685a.75.75 0 0 0 .933.933l2.685-.8a5.25 5.25 0 0 0 2.214-1.32L19.513 8.199Z" />
+                                </svg>
+                            </button>
+                        </td>
+                    </tr>
 
 
-            </tbody>
-        </table>
-    </div>
-</main>
+                </tbody>
+            </table>
+        </div>
+    </main>
+    <!-- modal edit berita -->
+    <dialog id="edit-berita" class="p-4 border-0 w-6xl shadow-xl rounded-2xl bg-white backdrop:bg-black/50">
+        <!-- Modal Box -->
+        <div class="w-full max-w-4xl">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-montserrat font-semibold">Edit Berita</h3>
+                    <button id="closeModal" command="close" commandfor="edit-berita"
+                        class="text-2xl cursor-pointer">&times;</button>
+                </div>
+                <form class="space-y-4">
+                    <div class="flex gap-4">
+                        <!-- Kolom Kiri: Judul dan Deskripsi -->
+                        <div class="flex-1">
+                            <!-- Judul Berita -->
+                            <div class="flex flex-col space-y-1 mb-4">
+                                <label for="judul" class="text-sm py-2 font-montserrat font-semibold">Judul
+                                    Berita</label>
+                                <input type="text" id="judul" name="judul"
+                                    class="border border-gray-300/50 rounded-md p-2 w-full focus:ring-2">
+                            </div>
+
+                            <!-- Deskripsi Berita -->
+                            <div class="flex flex-col space-y-1">
+                                <label for="deskripsi" class="text-sm py-2 font-montserrat font-semibold">Deskripsi
+                                    Berita</label>
+                                <textarea name="deskripsi" id="deskripsi"
+                                    class="w-full border border-gray-300/50 rounded-md p-3 h-32"></textarea>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex flex-col space-y-1">
+                                <label for="foto" class="text-sm font-montserrat py-2 font-semibold">Ganti foto
+                                    berita</label>
+                                <div class="relative">
+                                    <input type="file" id="foto" name="foto" accept="image/*" class="hidden">
+                                    <label for="foto"
+                                        class="border border-gray-300/50 bg-gray-100 rounded-md p-6 w-full flex flex-col items-center justify-center cursor-pointer hover:bg-gray-200 transition-colors min-h-[150px]">
+                                        <svg class="w-8 h-8 text-gray-400 mb-2" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12">
+                                            </path>
+                                        </svg>
+                                        <span class="text-sm text-gray-600 text-center">Klik untuk upload banner</span>
+                                        <span class="text-xs text-gray-400 mt-1 text-center">PNG, JPG, GIF max
+                                            5MB</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kategori w-full overflow-x-auto py-2">
+                        <h1 class="text-sm  font-montserrat text-gray-700 mb-2 font-semibold">Pilih campaign terkait
+                        </h1>
+                        <div class="flex flex-row gap-4 whitespace-nowrap">
+                            <div class="flex items-center gap-1">
+                                <input type="checkbox" id="bencana" class="ceklis" name="bencana">
+                                <label for="bencana " class="font-montserrat text-sm">Bencana</label>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <input type="checkbox" id="Palestina" class="ceklis" name="Palestina">
+                                <label for="Palestina" class="font-montserrat text-sm">Palestina</label>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <input type="checkbox" id="Kemanusiaan" class="ceklis" name="Kemanusiaan">
+                                <label for="Kemanusiaan" class="font-montserrat text-sm">Kemanusiaan</label>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <input type="checkbox" id="Donasi-rutin" class="ceklis" name="Donasi rutin">
+                                <label for="Donasi rutin" class="font-montserrat text-sm">Donasi rutin</label>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <input type="checkbox" id="Ekonomi" class="ceklis" name="Ekonomi">
+                                <label for="Ekonomi" class="font-montserrat text-sm">Ekonomi</label>
+                            </div>
+                        </div>
+                        <div class="flex flex-row gap-4 whitespace-nowrap mb-4 mt-2">
+                            <div class="flex items-center gap-1">
+                                <input type="checkbox" id="Sosial" class="ceklis" name="Sosial">
+                                <label for="Sosial" class="font-montserrat text-sm">Sosial</label>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <input type="checkbox" id="Rumah-ibadah" class="ceklis" name="Rumah ibadah">
+                                <label for="Rumah ibadah" class="font-montserrat text-sm">Rumah ibadah</label>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <input type="checkbox" id="Infrastruktur" class="ceklis" name="Infrastruktur">
+                                <label for="Infrastruktur" class="font-montserrat text-sm">Infrastruktur</label>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <input type="checkbox" id="Lingkungan" class="ceklis" name="Lingkungan">
+                                <label for="Lingkungan" class="font-montserrat text-sm">Lingkungan</label>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <input type="checkbox" id="Kesehatan" class="ceklis" name="Kesehatan">
+                                <label for="Kesehatan" class="font-montserrat text-sm">Kesehatan</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class=" bg-charity-red text-white px-3 w-full py-2 rounded-md">Simpan
+                    </button>
+
+
+                </form>
+            </div>
+
+        </div>
+
+    </dialog>
+    <!-- modal tambah berita -->
+    <dialog id="berita" class="p-4 border-0 w-6xl shadow-xl rounded-2xl bg-white backdrop:bg-black/50">
+        <!-- Modal Box -->
+        <div class="w-full max-w-4xl">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-montserrat font-semibold">Tambah Berita</h3>
+                    <button id="closeModal" command="close" commandfor="berita"
+                        class="text-2xl cursor-pointer">&times;</button>
+                </div>
+                <form class="space-y-4 ">
+                    <div class="grid grid-cols-2 gap-4 items-center pb-10">
+                        <!-- Kolom Judul -->
+                        <div class="flex flex-col space-y-1 ">
+                            <label for="judul" class="text-sm py-2 font-montserrat font-semibold">Judul
+                                Berita</label>
+                            <input type="text" id="judul" name="judul"
+                                class="border border-gray-300/50 rounded-md p-2 w-full focus:ring-2 ">
+                        </div>
+                    </div>
+                    <div class="flex flex-col py-2">
+                        <label for="deskripsi" class="py-2 font-montserrat text-sm font-semibold">Deskripsi
+                            Berita</label>
+                        <textarea name="deskripsi" id="deskripsi"
+                            class="w-full border border-gray-300/50 rounded-md p-10">
+                        </textarea>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 items-center py-2">
+                        <div class="flex flex-col space-y-1 w-5xl">
+                            <label for="foto" class="text-sm font-montserrat py-2 font-semibold">Foto berita</label>
+                            <div class="relative">
+                                <input type="file" id="foto" name="foto" accept="image/*" class="hidden">
+                                <label for="foto"
+                                    class="border border-gray-300/50 bg-gray-100 rounded-md p-10 w-full flex flex-col items-center justify-center cursor-pointer hover:bg-gray-200 transition-colors">
+                                    <svg class="w-6 h-6 text-gray-400 mb-3" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                            d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12">
+                                        </path>
+                                    </svg>
+                                    <span class="text-sm text-gray-600">Klik untuk upload banner</span>
+                                    <span class="text-xs text-gray-400 mt-1">PNG, JPG, GIF max 5MB</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kategori w-full overflow-x-auto">
+                        <h1 class="text-sm  font-montserrat text-gray-700 mb-2 font-semibold">Pilih campaign terkait
+                        </h1>
+                        <div class="flex flex-row gap-4 whitespace-nowrap">
+                            <div class="flex items-center gap-1">
+                                <input type="checkbox" id="bencana" class="ceklis" name="bencana">
+                                <label for="bencana " class="font-montserrat text-sm">Bencana</label>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <input type="checkbox" id="Palestina" class="ceklis" name="Palestina">
+                                <label for="Palestina" class="font-montserrat text-sm">Palestina</label>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <input type="checkbox" id="Kemanusiaan" class="ceklis" name="Kemanusiaan">
+                                <label for="Kemanusiaan" class="font-montserrat text-sm">Kemanusiaan</label>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <input type="checkbox" id="Donasi-rutin" class="ceklis" name="Donasi rutin">
+                                <label for="Donasi rutin" class="font-montserrat text-sm">Donasi rutin</label>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <input type="checkbox" id="Ekonomi" class="ceklis" name="Ekonomi">
+                                <label for="Ekonomi" class="font-montserrat text-sm">Ekonomi</label>
+                            </div>
+                        </div>
+                        <div class="flex flex-row gap-4 whitespace-nowrap mb-4 mt-2">
+                            <div class="flex items-center gap-1">
+                                <input type="checkbox" id="Sosial" class="ceklis" name="Sosial">
+                                <label for="Sosial" class="font-montserrat text-sm">Sosial</label>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <input type="checkbox" id="Rumah-ibadah" class="ceklis" name="Rumah ibadah">
+                                <label for="Rumah ibadah" class="font-montserrat text-sm">Rumah ibadah</label>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <input type="checkbox" id="Infrastruktur" class="ceklis" name="Infrastruktur">
+                                <label for="Infrastruktur" class="font-montserrat text-sm">Infrastruktur</label>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <input type="checkbox" id="Lingkungan" class="ceklis" name="Lingkungan">
+                                <label for="Lingkungan" class="font-montserrat text-sm">Lingkungan</label>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <input type="checkbox" id="Kesehatan" class="ceklis" name="Kesehatan">
+                                <label for="Kesehatan" class="font-montserrat text-sm">Kesehatan</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class=" bg-charity-red text-white px-3 w-full py-2 rounded-md">Simpan
+                    </button>
+
+
+                </form>
+            </div>
+
+        </div>
+
+    </dialog>
+</body>
+
+</html>
